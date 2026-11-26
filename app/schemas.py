@@ -22,3 +22,18 @@ class UserOut(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+class GroupCreate(BaseModel):
+    name: str = Field(min_length=2, max_length=100)
+
+
+class GroupOut(BaseModel):
+    id: int
+    name: str
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class UserUpdate(BaseModel):
+    role: Role | None = None
+    group_id: int | None = None
