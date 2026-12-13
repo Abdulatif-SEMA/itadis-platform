@@ -22,3 +22,4 @@ def create_access_token(user_id: int) -> str:
     # sub (subject) - чей это токен, exp - когда он перестанет действовать
     payload = {"sub": str(user_id), "exp": expire}
     return jwt.encode(payload, settings.SECRET_KEY, algorithm=ALGORITHM)
+

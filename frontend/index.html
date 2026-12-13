@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ItAdis — Окуу Борбору</title>
+  <link rel="stylesheet" href="/static/styles.css?v=5" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/static/images.jpg" alt="ItAdis Logo" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-title"><span class="brand-it">It</span><span class="brand-adis">Adis</span></div>
+          <div class="brand-sub" data-i18n="brandSubtitle">Окуу борбору · Билим берүү платформасы</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div id="userBar" class="user-bar hidden">
+          <span id="userName" class="user-name"></span>
+          <span id="userRole" class="role-badge"></span>
+        </div>
+
+        <div class="gear-menu-wrap" id="gearMenuWrap">
+          <button type="button" id="gearBtn" class="gear-btn" title="Меню" aria-label="Меню">⚙</button>
+          <div id="gearDropdown" class="gear-dropdown hidden">
+            <div class="gear-section-label">KY / RU / EN</div>
+            <div class="gear-lang-row">
+              <button type="button" class="lang-btn" data-lang="ky">KY</button>
+              <button type="button" class="lang-btn" data-lang="ru">RU</button>
+              <button type="button" class="lang-btn" data-lang="en">EN</button>
+            </div>
+
+            <button type="button" id="themeToggleBtn" class="btn btn-ghost btn-sm gear-item-btn">
+              <span id="themeIcon">🌙</span>
+              <span id="themeLabel">Тёмная</span>
+            </button>
+
+            <button type="button" id="topAccountSettingsBtn" class="btn btn-ghost btn-sm gear-item-btn" data-i18n="accountSettingsBtn">
+              Настройки аккаунта
+            </button>
+
+            <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm gear-item-btn hidden" data-i18n="logout">
+              Выйти
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="globalNotice" class="alert hidden"></div>
+
+    <section id="authSection" class="auth-card card">
+      <div class="tabs">
+        <button type="button" id="tabLogin" class="tab active" data-i18n="tabLogin">Вход</button>
+        <button type="button" id="tabRegister" class="tab" data-i18n="tabRegister">Регистрация</button>
+      </div>
+
+      <form id="loginForm" class="stack">
+        <label>
+          <span data-i18n="emailLabel">Email</span>
+          <input type="email" name="username" required placeholder="student@example.com" />
+        </label>
+        <label>
+          <span data-i18n="passwordLabel">Пароль</span>
+          <input type="password" name="password" required placeholder="••••••••" />
+        </label>
+        <button type="submit" class="btn btn-primary" data-i18n="loginBtn">Войти</button>
+        <button type="button" id="toggleResetBtn" class="btn btn-ghost btn-sm" data-i18n="forgotPasswordBtn">
+          Забыли пароль?
+        </button>
+      </form>
+
+      <div id="resetPasswordPanel" class="reset-panel hidden">
+        <h3 data-i18n="resetTitle">Восстановление пароля</h3>
+        <form id="requestCodeForm" class="inline-controls">
+          <input type="email" name="email" id="resetEmailInput" required placeholder="student@example.com" />
+          <button type="submit" class="btn btn-ghost btn-sm" data-i18n="sendCodeBtn">Получить код</button>
+        </form>
+        <form id="confirmResetForm" class="stack" style="margin-top: 10px;">
+          <label>
+            <span data-i18n="resetCodeLabel">Код подтверждения</span>
+            <input type="text" name="code" required placeholder="123456" />
+          </label>
+          <label>
+            <span data-i18n="newPasswordLabel">Новый пароль (от 6 символов)</span>
+            <input type="password" name="new_password" minlength="6" required placeholder="••••••••" />
+          </label>
+          <button type="submit" class="btn btn-green btn-sm" data-i18n="saveNewPasswordBtn">Сменить пароль</button>
+        </form>
+      </div>
+
+      <form id="registerForm" class="stack hidden">
+        <label>
+          <span data-i18n="fullNameLabel">Имя и фамилия</span>
+          <input type="text" name="full_name" required placeholder="Айбек Токтосунов" />
+        </label>
+        <label>
+          <span data-i18n="emailLabel">Email</span>
+          <input type="email" name="email" required placeholder="student@example.com" />
+        </label>
+        <label>
+          <span data-i18n="passwordMinLabel">Пароль (от 6 символов)</span>
+          <input type="password" name="password" minlength="6" required placeholder="••••••••" />
+        </label>
+        <label>
+          <span data-i18n="roleSelectLabel">Роль</span>
+          <select name="role" id="regRoleSelect">
+            <option value="student" data-i18n="roleStudentOpt">Студент (student)</option>
+            <option value="teacher" data-i18n="roleTeacherOpt">Преподаватель (teacher)</option>
+          </select>
+        </label>
+        <label>
+          <span data-i18n="groupSelectLabel">Доступ к группе</span>
+          <select name="group_id" id="regGroupSelect">
+            <option value="" data-i18n="noGroupOption">Без группы</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-green" data-i18n="registerBtn">Создать аккаунт</button>
+        <p class="hint" data-i18n="firstUserHint">
+          Первый зарегистрированный пользователь автоматически получает роль admin.
+        </p>
+      </form>
+
+      <div id="authMessage" class="alert hidden"></div>
+    </section>
+
+    <main id="dashboardSection" class="dashboard hidden">
+      <nav class="right-hover-rail" id="rightNavRail" aria-label="Навигация">
+        <button type="button" class="nav-btn active" data-view="assignmentsView">
+          <span class="rail-icon">📝</span>
+          <span class="rail-text" data-i18n="navAssignments">Задания</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="leaderboardView">
+          <span class="rail-icon">🏆</span>
+          <span class="rail-text" data-i18n="navLeaderboard">Рейтинг</span>
+        </button>
+        <button type="button" class="nav-btn hidden" id="navManageBtn" data-view="manageView">
+          <span class="rail-icon">🛠</span>
+          <span class="rail-text" data-i18n="navManage">Управление курсом</span>
+        </button>
+        <button type="button" class="nav-btn" id="navPortfolioBtn" data-view="portfolioView">
+          <span class="rail-icon">📁</span>
+          <span class="rail-text" data-i18n="navPortfolio">Портфолио</span>
+        </button>
+      </nav>
+
+      <section id="assignmentsView" class="view">
+        <div id="teacherCreateAssignmentCard" class="card hidden">
+          <h2 data-i18n="newAssignmentTitle">Новое задание</h2>
+          <form id="createAssignmentForm" class="stack">
+            <div class="grid-2">
+              <label>
+                <span data-i18n="titleLabel">Название</span>
+                <input type="text" name="title" required placeholder="Практика №1: FastAPI" />
+              </label>
+              <label>
+                <span data-i18n="groupLabel">Группа</span>
+                <select name="group_id" id="assignmentGroupSelect" required></select>
+              </label>
+            </div>
+            <div class="grid-2">
+              <label>
+                <span data-i18n="maxScoreLabel">Макс. балл</span>
+                <input type="number" name="max_score" min="1" max="1000" value="100" required />
+              </label>
+              <label>
+                <span data-i18n="deadlineLabel">Дедлайн (необязательно)</span>
+                <input type="datetime-local" name="deadline" />
+              </label>
+            </div>
+            <label>
+              <span data-i18n="descLabel">Описание / условия</span>
+              <textarea name="description" rows="3" required></textarea>
+            </label>
+            <button type="submit" class="btn btn-green" data-i18n="publishBtn">Опубликовать задание</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="assignmentsListTitle">Список заданий</h2>
+            <div id="teacherGroupFilterWrap" class="hidden">
+              <select id="filterGroupSelect"></select>
+            </div>
+          </div>
+          <div id="assignmentsList" class="stack"></div>
+        </div>
+      </section>
+
+      <section id="leaderboardView" class="view hidden">
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="leaderboardTitle">Таблица лидеров</h2>
+            <select id="leaderboardGroupSelect"></select>
+          </div>
+          <div id="leaderboardTableWrap"></div>
+        </div>
+      </section>
+
+      <section id="portfolioView" class="view hidden">
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="portfolioTitle">Дневник прогресса / Портфолио</h2>
+            <button type="button" id="exportPortfolioBtn" class="btn btn-green btn-sm" data-i18n="exportReportBtn">
+              Скачать отчёт (.md)
+            </button>
+          </div>
+          <div id="portfolioContent"></div>
+        </div>
+      </section>
+
+      <section id="accountSettingsView" class="view hidden">
+        <div class="card">
+          <h2 data-i18n="accountSettingsTitle">Настройки аккаунта</h2>
+          <div id="accountSettingsContent"></div>
+        </div>
+      </section>
+
+      <section id="manageView" class="view hidden">
+        <div id="adminGroupCard" class="card hidden">
+          <h2 data-i18n="createGroupTitle">Создать группу</h2>
+          <form id="createGroupForm" class="inline-controls">
+            <input type="text" name="name" required placeholder="Python Backend #2" />
+            <button type="submit" class="btn btn-green" data-i18n="createGroupBtn">Создать группу</button>
+          </form>
+          <h3 style="margin-top: 18px;" data-i18n="existingGroupsTitle">Существующие группы</h3>
+          <ul id="groupsList" class="simple-list"></ul>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="usersTitle">Пользователи</h2>
+          <div id="usersList" class="stack"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js?v=5"></script>
+</body>
+</html>
